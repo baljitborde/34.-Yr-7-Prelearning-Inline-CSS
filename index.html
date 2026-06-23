@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Inline CSS – Year 7 Pre-learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+label.word-chip {
+  display:inline-block; font-family:'Courier New',Courier,monospace;
+  font-size:13pt; font-weight:700; padding:8px 18px; border:2px solid #d0d0d0;
+  border-radius:6px; background:#ffffff; color:#333333; cursor:pointer;
+  margin:4px 6px 4px 0; line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.word-chip:hover { background:#e3f2fd; border-color:#007BA6; }
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* Q1 MCQ correct=b */
+#q1_a:checked ~ .qbox1 label.opt,#q1_b:checked ~ .qbox1 label.opt,#q1_c:checked ~ .qbox1 label.opt,#q1_d:checked ~ .qbox1 label.opt{ pointer-events:none; cursor:default; }
+#q1_b:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .qbox1 .fb1-ok{ display:block; }
+#q1_a:checked ~ .qbox1 label[for="q1_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .qbox1 .fb1-bad{ display:block; }
+#q1_c:checked ~ .qbox1 label[for="q1_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_c:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .qbox1 .fb1-bad2{ display:block; }
+#q1_d:checked ~ .qbox1 label[for="q1_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .qbox1 label[for="q1_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .qbox1 .fb1-bad3{ display:block; }
+
+/* Q2 FITG correct=c */
+#q2_a:checked ~ .qbox2 label.word-chip,#q2_b:checked ~ .qbox2 label.word-chip,#q2_c:checked ~ .qbox2 label.word-chip,#q2_d:checked ~ .qbox2 label.word-chip{ pointer-events:none; cursor:default; }
+#q2_c:checked ~ .qbox2 label[for="q2_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_c:checked ~ .qbox2 .fb2-ok{ display:block; }
+#q2_a:checked ~ .qbox2 label[for="q2_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_a:checked ~ .qbox2 label[for="q2_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_a:checked ~ .qbox2 .fb2-bad{ display:block; }
+#q2_b:checked ~ .qbox2 label[for="q2_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_b:checked ~ .qbox2 label[for="q2_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_b:checked ~ .qbox2 .fb2-bad2{ display:block; }
+#q2_d:checked ~ .qbox2 label[for="q2_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q2_d:checked ~ .qbox2 label[for="q2_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q2_d:checked ~ .qbox2 .fb2-bad3{ display:block; }
+
+/* Q3 MCQ correct=a */
+#q3_a:checked ~ .qbox3 label.opt,#q3_b:checked ~ .qbox3 label.opt,#q3_c:checked ~ .qbox3 label.opt,#q3_d:checked ~ .qbox3 label.opt{ pointer-events:none; cursor:default; }
+#q3_a:checked ~ .qbox3 label[for="q3_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_a:checked ~ .qbox3 .fb3-ok{ display:block; }
+#q3_b:checked ~ .qbox3 label[for="q3_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_b:checked ~ .qbox3 label[for="q3_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_b:checked ~ .qbox3 .fb3-bad{ display:block; }
+#q3_c:checked ~ .qbox3 label[for="q3_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_c:checked ~ .qbox3 label[for="q3_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_c:checked ~ .qbox3 .fb3-bad2{ display:block; }
+#q3_d:checked ~ .qbox3 label[for="q3_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q3_d:checked ~ .qbox3 label[for="q3_a"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q3_d:checked ~ .qbox3 .fb3-bad3{ display:block; }
+
+/* Q4 FITG correct=b */
+#q4_a:checked ~ .qbox4 label.word-chip,#q4_b:checked ~ .qbox4 label.word-chip,#q4_c:checked ~ .qbox4 label.word-chip,#q4_d:checked ~ .qbox4 label.word-chip{ pointer-events:none; cursor:default; }
+#q4_b:checked ~ .qbox4 label[for="q4_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_b:checked ~ .qbox4 .fb4-ok{ display:block; }
+#q4_a:checked ~ .qbox4 label[for="q4_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_a:checked ~ .qbox4 label[for="q4_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_a:checked ~ .qbox4 .fb4-bad{ display:block; }
+#q4_c:checked ~ .qbox4 label[for="q4_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_c:checked ~ .qbox4 label[for="q4_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_c:checked ~ .qbox4 .fb4-bad2{ display:block; }
+#q4_d:checked ~ .qbox4 label[for="q4_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q4_d:checked ~ .qbox4 label[for="q4_b"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q4_d:checked ~ .qbox4 .fb4-bad3{ display:block; }
+
+/* Q5 MCQ correct=c */
+#q5_a:checked ~ .qbox5 label.opt,#q5_b:checked ~ .qbox5 label.opt,#q5_c:checked ~ .qbox5 label.opt,#q5_d:checked ~ .qbox5 label.opt{ pointer-events:none; cursor:default; }
+#q5_c:checked ~ .qbox5 label[for="q5_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_c:checked ~ .qbox5 .fb5-ok{ display:block; }
+#q5_a:checked ~ .qbox5 label[for="q5_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_a:checked ~ .qbox5 label[for="q5_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_a:checked ~ .qbox5 .fb5-bad{ display:block; }
+#q5_b:checked ~ .qbox5 label[for="q5_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_b:checked ~ .qbox5 label[for="q5_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_b:checked ~ .qbox5 .fb5-bad2{ display:block; }
+#q5_d:checked ~ .qbox5 label[for="q5_d"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q5_d:checked ~ .qbox5 label[for="q5_c"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q5_d:checked ~ .qbox5 .fb5-bad3{ display:block; }
+
+/* Q6 FITG correct=d */
+#q6_a:checked ~ .qbox6 label.word-chip,#q6_b:checked ~ .qbox6 label.word-chip,#q6_c:checked ~ .qbox6 label.word-chip,#q6_d:checked ~ .qbox6 label.word-chip{ pointer-events:none; cursor:default; }
+#q6_d:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_d:checked ~ .qbox6 .fb6-ok{ display:block; }
+#q6_a:checked ~ .qbox6 label[for="q6_a"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_a:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_a:checked ~ .qbox6 .fb6-bad{ display:block; }
+#q6_b:checked ~ .qbox6 label[for="q6_b"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_b:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_b:checked ~ .qbox6 .fb6-bad2{ display:block; }
+#q6_c:checked ~ .qbox6 label[for="q6_c"]{ background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q6_c:checked ~ .qbox6 label[for="q6_d"]{ background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+#q6_c:checked ~ .qbox6 .fb6-bad3{ display:block; }
+
+/* === DRAG-AND-DROP === */
+.drag-bank {
+  display:flex; flex-wrap:wrap; gap:8px; padding:14px;
+  background:#f0f8ff; border:2px dashed #b3d4e8; border-radius:6px;
+  min-height:52px; margin-bottom:12px;
+}
+.drag-chip {
+  font-family:'Courier New',Courier,monospace; font-size:12pt; font-weight:700;
+  padding:7px 16px; border:2px solid #007BA6; border-radius:6px;
+  background:#e3f2fd; color:#007BA6; cursor:grab; white-space:nowrap;
+  user-select:none; -webkit-user-select:none;
+}
+.drag-chip:active { cursor:grabbing; opacity:0.7; }
+.drop-zone {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:100px; padding:4px 8px; border-bottom:3px solid #007BA6;
+  background:#fafafa; font-family:'Courier New',Courier,monospace;
+  font-size:12pt; color:#C62828; font-weight:700; vertical-align:middle;
+  text-align:center; min-height:28px;
+}
+.drop-zone.drag-over { background:#e3f2fd; border-bottom-color:#C62828; }
+.drop-zone.correct   { background:#e8f5e9; border-bottom-color:#388e3c; color:#1b5e20; }
+.drop-zone.wrong     { background:#ffebee; border-bottom-color:#C62828; color:#7f0000; }
+.drag-btn {
+  display:inline-block; font-family:'Lato',sans-serif; font-size:12pt; font-weight:700;
+  padding:8px 22px; border:2px solid #007BA6; border-radius:6px;
+  background:#007BA6; color:#fff; cursor:pointer; margin-top:12px;
+}
+.drag-btn:hover { background:#005f80; }
+.drag-result {
+  display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+  padding:14px 18px; border-radius:6px; margin-top:12px;
+}
+
+/* === MATCH === */
+.match-row {
+  display:grid; grid-template-columns:240px 1fr; gap:8px;
+  margin-bottom:8px; align-items:center;
+}
+.match-term {
+  font-family:'Courier New',Courier,monospace; font-size:12pt; font-weight:700;
+  padding:10px 14px; background:#1e1e2e; border-radius:6px; color:#cdd6f4;
+  text-align:center; word-break:break-all;
+}
+.match-sel {
+  font-family:'Lato',sans-serif; font-size:13pt; padding:9px 12px;
+  border:2px solid #d0d0d0; border-radius:6px; background:#ffffff;
+  color:#333333; width:100%; cursor:pointer;
+}
+.match-sel:focus { outline:none; border-color:#007BA6; }
+.match-row.ok .match-sel  { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; }
+.match-row.bad .match-sel { background:#ffebee; border-color:#C62828; color:#7f0000; }
+.match-btn {
+  display:inline-block; font-family:'Lato',sans-serif; font-size:12pt; font-weight:700;
+  padding:8px 22px; border:2px solid #007BA6; border-radius:6px;
+  background:#007BA6; color:#fff; cursor:pointer; margin-top:12px;
+}
+.match-btn:hover { background:#005f80; }
+.match-result {
+  display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65;
+  padding:14px 18px; border-radius:6px; margin-top:12px;
+}
+
+/* === TRUE/FALSE === */
+.tf-row {
+  display:flex; align-items:flex-start; gap:14px; margin-bottom:10px;
+  padding:12px 16px; background:#ffffff; border:1px solid #d0d0d0; border-radius:6px;
+}
+.tf-stmt { flex:1; font-family:'Lato',sans-serif; font-size:14pt; color:#333333; line-height:1.5; }
+.tf-btns { display:flex; gap:8px; flex-shrink:0; margin-top:2px; }
+.tf-btn {
+  font-family:'Lato',sans-serif; font-size:12pt; font-weight:700;
+  padding:7px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer;
+}
+.tf-btn:hover { background:#e3f2fd; border-color:#007BA6; }
+.tf-btn.ok   { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; pointer-events:none; }
+.tf-btn.bad  { background:#ffebee; border-color:#C62828; color:#7f0000; pointer-events:none; }
+.tf-btn.show { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; pointer-events:none; }
+.tf-row.done .tf-btn { pointer-events:none; }
+
+/* === COLOUR PICKER ACTIVITY === */
+.colour-demo {
+  padding:18px 22px; border-radius:6px; font-family:'Lato',sans-serif;
+  font-size:15pt; font-weight:700; text-align:center;
+  border:2px solid #d0d0d0; margin-bottom:10px; transition:all 0.3s;
+}
+.prop-chip {
+  display:inline-block; font-family:'Courier New',Courier,monospace; font-size:11pt;
+  font-weight:700; padding:5px 12px; border:2px solid #007BA6; border-radius:5px;
+  background:#e3f2fd; color:#007BA6; cursor:pointer; margin:3px;
+  user-select:none;
+}
+.prop-chip.selected { background:#007BA6; color:#fff; }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- TITLE BANNER -->
+<div style="background:#007BA6;padding:32px 40px 28px;">
+  <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">HTML Inline CSS</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Pre-learning &nbsp;|&nbsp; Year 7 Computer Science</div>
+  <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 15 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 4 sections</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 9 interactive activities</span>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+  <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>What is Inline CSS?</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>Colours &amp; Backgrounds</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Text &amp; Font Styling</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Putting It All Together</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">&#10003;</div>Summary</div>
+  </div>
+</div>
+
+<div style="padding:40px 40px 0;">
+
+<!-- ============================================================
+     SECTION 1 — WHAT IS INLINE CSS?
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">What is Inline CSS?</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;"><strong>CSS</strong> stands for <strong>Cascading Style Sheets</strong>. It controls how HTML elements <em>look</em> — their colour, size, font, spacing and more. <strong style="color:#C62828;">Inline CSS</strong> is the simplest way to apply styles: you write the CSS directly inside an HTML tag using the <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">style</code> attribute.</p>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">Without CSS, every webpage looks plain and unstyled. With inline CSS, you can make individual elements stand out — a red heading, a blue background, bold centred text.</p>
+  </div>
+
+  <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128161; The key idea</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#005f80;line-height:1.6;margin:0;">Think of HTML as the <strong>skeleton</strong> of a webpage (the structure) and CSS as the <strong>clothing</strong> (how it looks). Inline CSS lets you dress up one specific element at a time using:<br><br><code style="font-family:'Courier New',monospace;font-size:13pt;background:#e3f2fd;padding:4px 10px;border-radius:4px;">&lt;tag style="property: value;"&gt;</code></p>
+  </div>
+
+  <!-- Anatomy diagram -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;">Anatomy of an inline style</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:20px 24px;overflow-x:auto;margin-bottom:16px;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:14pt;line-height:2;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span><span style="color:#cdd6f4;">=</span><span style="color:#f38ba8;">"</span><span style="color:#fab387;">color</span><span style="color:#cdd6f4;">:</span> <span style="color:#a6e3a1;">red</span><span style="color:#cdd6f4;">;</span> <span style="color:#fab387;">font-size</span><span style="color:#cdd6f4;">:</span> <span style="color:#a6e3a1;">20px</span><span style="color:#f38ba8;">"</span><span style="color:#89b4fa;">&gt;</span>Hello!<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+      <div style="background:#e3f2fd;border-radius:6px;padding:10px 14px;border-top:3px solid #1565C0;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#1565C0;margin-bottom:4px;">style="..."</div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">The <strong>attribute</strong> that opens the door to CSS</div>
+      </div>
+      <div style="background:#fff3e0;border-radius:6px;padding:10px 14px;border-top:3px solid #e65100;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#e65100;margin-bottom:4px;">color</div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">The CSS <strong>property</strong> — what you want to change</div>
+      </div>
+      <div style="background:#e8f5e9;border-radius:6px;padding:10px 14px;border-top:3px solid #2e7d32;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#2e7d32;margin-bottom:4px;">red</div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">The CSS <strong>value</strong> — what you want it to be</div>
+      </div>
+      <div style="background:#fce4ec;border-radius:6px;padding:10px 14px;border-top:3px solid #880e4f;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#880e4f;margin-bottom:4px;">;</div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;color:#333;">The <strong>semicolon</strong> separates multiple properties</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 1: Match the definition -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#9654; Match the definition</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Match each CSS term to its correct definition by choosing from the dropdown.</div>
+    <div id="match1">
+      <div class="match-row">
+        <div class="match-term">style=""</div>
+        <select class="match-sel" data-ans="attr">
+          <option value="">— choose —</option>
+          <option value="attr">The HTML attribute used to apply inline CSS</option>
+          <option value="prop">What you want to change (e.g. colour, size)</option>
+          <option value="val">What you want it to be (e.g. red, 20px)</option>
+          <option value="sep">Separates multiple CSS rules</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">color: red</div>
+        <select class="match-sel" data-ans="prop">
+          <option value="">— choose —</option>
+          <option value="attr">The HTML attribute used to apply inline CSS</option>
+          <option value="prop">What you want to change (e.g. colour, size)</option>
+          <option value="val">What you want it to be (e.g. red, 20px)</option>
+          <option value="sep">Separates multiple CSS rules</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">red / 20px</div>
+        <select class="match-sel" data-ans="val">
+          <option value="">— choose —</option>
+          <option value="attr">The HTML attribute used to apply inline CSS</option>
+          <option value="prop">What you want to change (e.g. colour, size)</option>
+          <option value="val">What you want it to be (e.g. red, 20px)</option>
+          <option value="sep">Separates multiple CSS rules</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">;</div>
+        <select class="match-sel" data-ans="sep">
+          <option value="">— choose —</option>
+          <option value="attr">The HTML attribute used to apply inline CSS</option>
+          <option value="prop">What you want to change (e.g. colour, size)</option>
+          <option value="val">What you want it to be (e.g. red, 20px)</option>
+          <option value="sep">Separates multiple CSS rules</option>
+        </select>
+      </div>
+    </div>
+    <button class="match-btn" onclick="checkMatch1()">&#10003; Check my answers</button>
+    <div class="match-result" id="match1-res"></div>
+  </div>
+
+  <!-- ACTIVITY 2: MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Which of these is a correctly written inline style?</div>
+    <input type="radio" id="q1_a" name="q1"><input type="radio" id="q1_b" name="q1"><input type="radio" id="q1_c" name="q1"><input type="radio" id="q1_d" name="q1">
+    <div class="qbox1">
+      <label for="q1_a" class="opt"><code style="font-family:'Courier New',monospace;">&lt;p css="color:blue;"&gt;</code> &mdash; use the css attribute</label>
+      <label for="q1_b" class="opt"><code style="font-family:'Courier New',monospace;">&lt;p style="color: blue;"&gt;</code> &mdash; use the style attribute with a property: value pair</label>
+      <label for="q1_c" class="opt"><code style="font-family:'Courier New',monospace;">&lt;p style="blue"&gt;</code> &mdash; just write the colour inside the style attribute</label>
+      <label for="q1_d" class="opt"><code style="font-family:'Courier New',monospace;">&lt;p color="blue"&gt;</code> &mdash; use color as an HTML attribute directly</label>
+      <div class="fb fb-ok fb1-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">style="color: blue;"</code> is the right format. The <code style="font-family:'Courier New',monospace;">style</code> attribute holds one or more <strong>property: value;</strong> pairs inside the quotes.</div>
+      <div class="fb fb-bad fb1-bad">&#10007; <code style="font-family:'Courier New',monospace;">css=""</code> is not a real HTML attribute. The correct attribute is <code style="font-family:'Courier New',monospace;">style=""</code>.</div>
+      <div class="fb fb-bad fb1-bad2">&#10007; You can't just write a colour on its own. You need the <strong>property name</strong> too: <code style="font-family:'Courier New',monospace;">color: blue;</code></div>
+      <div class="fb fb-bad fb1-bad3">&#10007; <code style="font-family:'Courier New',monospace;">color=""</code> is not a valid HTML attribute. All CSS must go inside <code style="font-family:'Courier New',monospace;">style=""</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — COLOURS & BACKGROUNDS
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Colours &amp; Backgrounds</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Two of the most used CSS properties are <strong style="color:#C62828;">color</strong> (the text colour) and <strong style="color:#C62828;">background-color</strong> (the background behind the element). Both accept colour names like <code style="font-family:'Courier New',monospace;">red</code>, <code style="font-family:'Courier New',monospace;">blue</code>, <code style="font-family:'Courier New',monospace;">yellow</code>, or hex codes like <code style="font-family:'Courier New',monospace;">#ff0000</code>.</p>
+  </div>
+
+  <!-- Two-property comparison -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px;">The two colour properties side by side</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:8px;">color</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:12px 16px;margin-bottom:8px;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: red;"</span><span style="color:#89b4fa;">&gt;</span>
+  Hello
+<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+        </div>
+        <div style="padding:12px 16px;background:#fff;border:2px solid #d0d0d0;border-radius:6px;font-family:'Lato',sans-serif;font-size:14pt;">
+          <span style="color:red;">Hello</span>
+          <div style="font-size:11pt;color:#555;margin-top:6px;">Text turns red; background stays white</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:8px;">background-color</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:12px 16px;margin-bottom:8px;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"background-color: yellow;"</span><span style="color:#89b4fa;">&gt;</span>
+  Hello
+<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+        </div>
+        <div style="padding:12px 16px;background:#fff;border:2px solid #d0d0d0;border-radius:6px;font-family:'Lato',sans-serif;font-size:14pt;">
+          <span style="background-color:yellow;padding:2px 6px;">Hello</span>
+          <div style="font-size:11pt;color:#555;margin-top:6px;">Background turns yellow; text stays black</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;background:#1e1e2e;border-radius:6px;padding:12px 16px;">
+      <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#a6e3a1;margin-bottom:6px;">Using BOTH properties together:</div>
+      <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: white; background-color: purple;"</span><span style="color:#89b4fa;">&gt;</span>Hello<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <div style="margin-top:10px;padding:12px 16px;background:#fff;border:2px solid #d0d0d0;border-radius:6px;font-family:'Lato',sans-serif;font-size:14pt;">
+      <span style="color:white;background-color:purple;padding:4px 10px;border-radius:3px;">Hello</span>
+      <span style="font-size:12pt;color:#555;margin-left:14px;">White text on a purple background</span>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 3: Interactive colour explorer -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#127912; Interactive — Style the box!</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;">Click a text colour and a background colour to style the box below. Watch the code update in real time!</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#555;margin-bottom:8px;">Text colour (color:)</div>
+        <div id="txt-colours">
+          <span class="prop-chip" onclick="setTxtColor(this,'red')" style="border-color:red;color:red;">red</span>
+          <span class="prop-chip" onclick="setTxtColor(this,'blue')" style="border-color:blue;color:blue;">blue</span>
+          <span class="prop-chip" onclick="setTxtColor(this,'white')" style="border-color:#aaa;color:#333;">white</span>
+          <span class="prop-chip" onclick="setTxtColor(this,'green')" style="border-color:green;color:green;">green</span>
+          <span class="prop-chip" onclick="setTxtColor(this,'orange')" style="border-color:orange;color:orange;">orange</span>
+          <span class="prop-chip" onclick="setTxtColor(this,'black')" style="border-color:#333;color:#333;">black</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#555;margin-bottom:8px;">Background colour (background-color:)</div>
+        <div id="bg-colours">
+          <span class="prop-chip" onclick="setBgColor(this,'yellow')" style="border-color:#c8a000;color:#c8a000;">yellow</span>
+          <span class="prop-chip" onclick="setBgColor(this,'lightblue')" style="border-color:steelblue;color:steelblue;">lightblue</span>
+          <span class="prop-chip" onclick="setBgColor(this,'purple')" style="border-color:purple;color:purple;">purple</span>
+          <span class="prop-chip" onclick="setBgColor(this,'black')" style="border-color:#333;color:#333;">black</span>
+          <span class="prop-chip" onclick="setBgColor(this,'pink')" style="border-color:hotpink;color:hotpink;">pink</span>
+          <span class="prop-chip" onclick="setBgColor(this,'white')" style="border-color:#aaa;color:#333;">white</span>
+        </div>
+      </div>
+    </div>
+    <div id="colour-demo" class="colour-demo" style="color:#333;background-color:#fff;">My styled paragraph!</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:12px 16px;margin-top:10px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#6c7086;margin-bottom:4px;">Generated code:</div>
+      <code id="colour-code" style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;">&lt;p style="color: #333; background-color: #fff;"&gt;My styled paragraph!&lt;/p&gt;</code>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 4: Fill in the gap — colour property -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">A student wants to make their heading text appear in <strong>blue</strong>. Which CSS property should go in the blank?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;h1</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"<span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>: blue;"</span><span style="color:#89b4fa;">&gt;</span>My Title<span style="color:#89b4fa;">&lt;/h1&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">Choose the correct CSS property:</div>
+    <input type="radio" id="q2_a" name="q2"><input type="radio" id="q2_b" name="q2"><input type="radio" id="q2_c" name="q2"><input type="radio" id="q2_d" name="q2">
+    <div class="qbox2">
+      <label for="q2_a" class="word-chip">background-color</label>
+      <label for="q2_b" class="word-chip">font-color</label>
+      <label for="q2_c" class="word-chip">color</label>
+      <label for="q2_d" class="word-chip">text-color</label>
+      <div class="fb fb-ok fb2-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">color</code> sets the <strong>text colour</strong>. So the full rule is <code style="font-family:'Courier New',monospace;">style="color: blue;"</code>. Remember: <code style="font-family:'Courier New',monospace;">background-color</code> changes the background, while <code style="font-family:'Courier New',monospace;">color</code> changes the text.</div>
+      <div class="fb fb-bad fb2-bad">&#10007; <code style="font-family:'Courier New',monospace;">background-color</code> would change the background behind the text, not the text itself. To colour the <em>text</em>, use <code style="font-family:'Courier New',monospace;">color</code>.</div>
+      <div class="fb fb-bad fb2-bad2">&#10007; <code style="font-family:'Courier New',monospace;">font-color</code> is not a valid CSS property! The correct property for text colour is simply <code style="font-family:'Courier New',monospace;">color</code>.</div>
+      <div class="fb fb-bad fb2-bad3">&#10007; <code style="font-family:'Courier New',monospace;">text-color</code> does not exist in CSS. The correct property is <code style="font-family:'Courier New',monospace;">color</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — TEXT & FONT STYLING
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Text &amp; Font Styling</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~3 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 14px;">Inline CSS gives you control over how text looks. Here are the key text and font properties for Year 7:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #C62828;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#C62828;margin-bottom:4px;">font-size: 24px;</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Sets how <strong>large</strong> the text is. Use <code>px</code> (pixels) for Year 7.</div>
+        <div style="margin-top:8px;font-size:24px;font-family:'Lato',sans-serif;color:#333;">Big text!</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #1565C0;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#1565C0;margin-bottom:4px;">font-weight: bold;</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Makes the text <strong>bold</strong>. Can also use <code>normal</code> to remove bold.</div>
+        <div style="margin-top:8px;font-weight:bold;font-family:'Lato',sans-serif;font-size:14pt;color:#333;">Bold text!</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #2e7d32;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#2e7d32;margin-bottom:4px;">text-align: center;</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Aligns text. Options: <code>left</code>, <code>center</code>, <code>right</code>.</div>
+        <div style="margin-top:8px;text-align:center;font-family:'Lato',sans-serif;font-size:14pt;color:#333;">Centred text!</div>
+      </div>
+      <div style="background:#f5f5f5;border-radius:6px;padding:12px 16px;border-left:3px solid #007BA6;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:4px;">font-family: Arial;</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Changes the <strong>typeface</strong>. E.g. <code>Arial</code>, <code>Georgia</code>, <code>Courier New</code>.</div>
+        <div style="margin-top:8px;font-family:Arial,sans-serif;font-size:14pt;color:#333;">Arial font!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live code example -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Multiple properties — separated by semicolons</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;">HTML Code</div>
+        <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;overflow-x:auto;">
+          <code style="font-family:'Courier New',Courier,monospace;font-size:11pt;line-height:1.9;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;h2</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"
+  color: white;
+  background-color: purple;
+  font-size: 28px;
+  text-align: center;
+  font-weight: bold;"</span><span style="color:#89b4fa;">&gt;</span>
+  Welcome!
+<span style="color:#89b4fa;">&lt;/h2&gt;</span></code>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:8px;">What the browser shows</div>
+        <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:16px 20px;">
+          <h2 style="color:white;background-color:purple;font-size:28px;text-align:center;font-weight:bold;margin:0;padding:10px;border-radius:4px;">Welcome!</h2>
+          <div style="margin-top:10px;font-family:'Lato',sans-serif;font-size:12pt;color:#555;">5 properties, all inside one <code>style=""</code> attribute!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 5: Drag-and-drop — complete the inline style -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#9707; Drag &amp; drop — complete the style</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Drag the correct CSS values into the gaps to make the heading appear <strong>bold, centred, and red</strong>.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:12px;">Drag from the word bank into each gap.</div>
+    <div class="drag-bank" id="bank-s3">
+      <div class="drag-chip" draggable="true" id="dc-bold">bold</div>
+      <div class="drag-chip" draggable="true" id="dc-center">center</div>
+      <div class="drag-chip" draggable="true" id="dc-red">red</div>
+      <div class="drag-chip" draggable="true" id="dc-italic">italic</div>
+      <div class="drag-chip" draggable="true" id="dc-left">left</div>
+      <div class="drag-chip" draggable="true" id="dc-blue">blue</div>
+    </div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 20px;overflow-x:auto;font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.4;color:#cdd6f4;">
+      <span style="color:#89b4fa;">&lt;h1</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: </span><span id="sdz1" class="drop-zone" title="text colour value">______</span><span style="color:#f38ba8;">; font-weight: </span><span id="sdz2" class="drop-zone" title="font-weight value">______</span><span style="color:#f38ba8;">; text-align: </span><span id="sdz3" class="drop-zone" title="text-align value">______</span><span style="color:#f38ba8;">;"</span><span style="color:#89b4fa;">&gt;</span>Title<span style="color:#89b4fa;">&lt;/h1&gt;</span>
+    </div>
+    <button class="drag-btn" onclick="checkDragS3()">&#10003; Check my answer</button>
+    <div class="drag-result" id="drag-s3-res"></div>
+  </div>
+
+  <!-- ACTIVITY 6: MCQ -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">A student writes <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">style="font-size: 30px; text-align: center"</code>. What is missing?</div>
+    <input type="radio" id="q3_a" name="q3"><input type="radio" id="q3_b" name="q3"><input type="radio" id="q3_c" name="q3"><input type="radio" id="q3_d" name="q3">
+    <div class="qbox3">
+      <label for="q3_a" class="opt">A semicolon <code style="font-family:'Courier New',monospace;">;</code> after <code style="font-family:'Courier New',monospace;">center</code> — it's good practice to end every rule with one</label>
+      <label for="q3_b" class="opt">The <code style="font-family:'Courier New',monospace;">px</code> unit — font-size needs units in pixels written as <code style="font-family:'Courier New',monospace;">pix</code></label>
+      <label for="q3_c" class="opt">The quotation marks — CSS values don't need to be inside <code style="font-family:'Courier New',monospace;">style=""</code></label>
+      <label for="q3_d" class="opt">Nothing — this code is perfectly correct as written</label>
+      <div class="fb fb-ok fb3-ok">&#10003; Correct! Technically the browser may accept a missing final semicolon, but it's best practice to always end every CSS rule with <code style="font-family:'Courier New',monospace;">;</code>. This avoids bugs when you add more properties later: <code style="font-family:'Courier New',monospace;">font-size: 30px; text-align: center;</code></div>
+      <div class="fb fb-bad fb3-bad">&#10007; <code style="font-family:'Courier New',monospace;">pix</code> is not correct! The unit for pixels in CSS is <code style="font-family:'Courier New',monospace;">px</code>, which the student has used correctly. The issue is the missing final <code style="font-family:'Courier New',monospace;">;</code>.</div>
+      <div class="fb fb-bad fb3-bad2">&#10007; CSS values absolutely do need to go inside <code style="font-family:'Courier New',monospace;">style=""</code>. The quotes are there and correct. The missing piece is the semicolon after <code style="font-family:'Courier New',monospace;">center</code>.</div>
+      <div class="fb fb-bad fb3-bad3">&#10007; Not quite — while it may render, the best practice is to end every CSS rule with a semicolon <code style="font-family:'Courier New',monospace;">;</code>. Without it, adding another property later could break the code.</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 7: Fill in the gap — font-size -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">Which CSS property controls the <strong>size</strong> of text?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"<span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>: 20px;"</span><span style="color:#89b4fa;">&gt;</span>Big text<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <input type="radio" id="q4_a" name="q4"><input type="radio" id="q4_b" name="q4"><input type="radio" id="q4_c" name="q4"><input type="radio" id="q4_d" name="q4">
+    <div class="qbox4">
+      <label for="q4_a" class="word-chip">text-size</label>
+      <label for="q4_b" class="word-chip">font-size</label>
+      <label for="q4_c" class="word-chip">size</label>
+      <label for="q4_d" class="word-chip">font-scale</label>
+      <div class="fb fb-ok fb4-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">font-size</code> sets the size of the text. The value <code style="font-family:'Courier New',monospace;">20px</code> means 20 pixels tall. You could also use <code style="font-family:'Courier New',monospace;">font-size: 2em;</code> or <code style="font-family:'Courier New',monospace;">font-size: large;</code> — but <code style="font-family:'Courier New',monospace;">px</code> is the clearest for beginners.</div>
+      <div class="fb fb-bad fb4-bad">&#10007; <code style="font-family:'Courier New',monospace;">text-size</code> is not a valid CSS property. The correct one is <code style="font-family:'Courier New',monospace;">font-size</code>.</div>
+      <div class="fb fb-bad fb4-bad2">&#10007; <code style="font-family:'Courier New',monospace;">size</code> is not a CSS property. The correct property is <code style="font-family:'Courier New',monospace;">font-size</code>.</div>
+      <div class="fb fb-bad fb4-bad3">&#10007; <code style="font-family:'Courier New',monospace;">font-scale</code> does not exist in CSS. The correct property for text size is <code style="font-family:'Courier New',monospace;">font-size</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — PUTTING IT ALL TOGETHER
+============================================================ -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Putting It All Together</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~4 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0 0 12px;">Inline CSS can be applied to <strong>any</strong> HTML element — headings, paragraphs, divs, links, list items and more. Here is a mini webpage that uses inline CSS to style several elements at once.</p>
+  </div>
+
+  <!-- Sort: which property does what -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin:16px 0;">
+    <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">CSS property quick-reference</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#fce4ec;border-radius:6px;padding:12px 16px;border-left:3px solid #880e4f;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#880e4f;margin-bottom:4px;">color</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Changes the <strong>text colour</strong></div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. color: red;</div>
+      </div>
+      <div style="background:#e3f2fd;border-radius:6px;padding:12px 16px;border-left:3px solid #1565C0;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#1565C0;margin-bottom:4px;">background-color</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Changes the <strong>background</strong> colour</div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. background-color: yellow;</div>
+      </div>
+      <div style="background:#e8f5e9;border-radius:6px;padding:12px 16px;border-left:3px solid #2e7d32;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#2e7d32;margin-bottom:4px;">font-size</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Changes the <strong>text size</strong> in px</div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. font-size: 24px;</div>
+      </div>
+      <div style="background:#e3f2fd;border-radius:6px;padding:12px 16px;border-left:3px solid #007BA6;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#007BA6;margin-bottom:4px;">font-weight</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Makes text <strong>bold</strong> or normal</div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. font-weight: bold;</div>
+      </div>
+      <div style="background:#fff8e1;border-radius:6px;padding:12px 16px;border-left:3px solid #f57f17;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#f57f17;margin-bottom:4px;">text-align</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Aligns text: <strong>left, center, right</strong></div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. text-align: center;</div>
+      </div>
+      <div style="background:#e0f7fa;border-radius:6px;padding:12px 16px;border-left:3px solid #006064;">
+        <div style="font-family:'Courier New',monospace;font-size:12pt;font-weight:700;color:#006064;margin-bottom:4px;">font-family</div>
+        <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;">Changes the <strong>typeface</strong></div>
+        <div style="margin-top:6px;font-family:'Courier New',monospace;font-size:11pt;color:#555;">e.g. font-family: Arial;</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY 8: Sort — which property achieves the effect -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#8644; Sort — which property is needed?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Drag each property chip into the correct column: does it change the <strong>text/font</strong> or the <strong>colour/background</strong>?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-bottom:12px;">Drag all 6 chips into the correct column then click Check.</div>
+    <div class="drag-bank" id="sort-bank" style="margin-bottom:16px;">
+      <div class="drag-chip" draggable="true">color</div>
+      <div class="drag-chip" draggable="true">font-size</div>
+      <div class="drag-chip" draggable="true">background-color</div>
+      <div class="drag-chip" draggable="true">font-weight</div>
+      <div class="drag-chip" draggable="true">text-align</div>
+      <div class="drag-chip" draggable="true">font-family</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#880e4f;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">&#127912; Colour &amp; Background</div>
+        <div id="sort-colour" class="drag-bank" style="min-height:70px;border-color:#880e4f;background:#fff8f8;"></div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#1565C0;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">&#128308; Text &amp; Font</div>
+        <div id="sort-text" class="drag-bank" style="min-height:70px;border-color:#1565C0;background:#f0f8ff;"></div>
+      </div>
+    </div>
+    <button class="drag-btn" onclick="checkSort()">&#10003; Check my sort</button>
+    <div class="drag-result" id="sort-res"></div>
+  </div>
+
+  <!-- ACTIVITY 9: True / False -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#10003; True or False?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">Click True or False for each statement. You get instant feedback!</div>
+
+    <div class="tf-row" id="tf1">
+      <div class="tf-stmt">You can apply more than one CSS property inside a single <code style="font-family:'Courier New',monospace;">style=""</code> attribute, separating them with semicolons.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="checkTF(1,true,true)">True</button>
+        <button class="tf-btn" onclick="checkTF(1,false,true)">False</button>
+      </div>
+    </div>
+    <div class="tf-row" id="tf2">
+      <div class="tf-stmt">The CSS property <code style="font-family:'Courier New',monospace;">color</code> changes the background colour of an element.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="checkTF(2,true,false)">True</button>
+        <button class="tf-btn" onclick="checkTF(2,false,false)">False</button>
+      </div>
+    </div>
+    <div class="tf-row" id="tf3">
+      <div class="tf-stmt"><code style="font-family:'Courier New',monospace;">font-weight: bold;</code> makes text appear in bold.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="checkTF(3,true,true)">True</button>
+        <button class="tf-btn" onclick="checkTF(3,false,true)">False</button>
+      </div>
+    </div>
+    <div class="tf-row" id="tf4">
+      <div class="tf-stmt">Inline CSS uses a separate <code style="font-family:'Courier New',monospace;">&lt;style&gt;</code> tag in the <code style="font-family:'Courier New',monospace;">&lt;head&gt;</code> of the webpage.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="checkTF(4,true,false)">True</button>
+        <button class="tf-btn" onclick="checkTF(4,false,false)">False</button>
+      </div>
+    </div>
+    <div class="tf-row" id="tf5">
+      <div class="tf-stmt"><code style="font-family:'Courier New',monospace;">text-align: center;</code> can be used to centre a heading on the page.</div>
+      <div class="tf-btns">
+        <button class="tf-btn" onclick="checkTF(5,true,true)">True</button>
+        <button class="tf-btn" onclick="checkTF(5,false,true)">False</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY: MCQ final -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:14px;line-height:1.5;">What will <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">&lt;p style="color: white; background-color: black; font-size: 18px;"&gt;Hi!&lt;/p&gt;</code> look like?</div>
+    <input type="radio" id="q5_a" name="q5"><input type="radio" id="q5_b" name="q5"><input type="radio" id="q5_c" name="q5"><input type="radio" id="q5_d" name="q5">
+    <div class="qbox5">
+      <label for="q5_a" class="opt">Black text on a white background, at 18px size</label>
+      <label for="q5_b" class="opt">White text on a white background &mdash; so invisible</label>
+      <label for="q5_c" class="opt">White text on a black background, at 18px size</label>
+      <label for="q5_d" class="opt">Black text on a black background &mdash; so invisible</label>
+      <div class="fb fb-ok fb5-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">color: white</code> = white text, <code style="font-family:'Courier New',monospace;">background-color: black</code> = black background, <code style="font-family:'Courier New',monospace;">font-size: 18px</code> = 18 pixel text. The word "Hi!" would appear as: <span style="color:white;background-color:black;font-size:18px;padding:2px 8px;border-radius:3px;">Hi!</span></div>
+      <div class="fb fb-bad fb5-bad">&#10007; You've got the colours swapped. <code style="font-family:'Courier New',monospace;">color</code> is the text colour and <code style="font-family:'Courier New',monospace;">background-color</code> is the background — so it's white text on a black background, not the other way round.</div>
+      <div class="fb fb-bad fb5-bad2">&#10007; White text on white background would be invisible, but that's not what's happening here. <code style="font-family:'Courier New',monospace;">color: white</code> = white text, <code style="font-family:'Courier New',monospace;">background-color: black</code> = black background — so the text is perfectly visible!</div>
+      <div class="fb fb-bad fb5-bad3">&#10007; Black on black would be invisible, but <code style="font-family:'Courier New',monospace;">color</code> here is set to <strong>white</strong>, not black. So the text is white on a black background — clearly readable.</div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY: Fill in the gap — fix the error -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-top:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#9998; Spot the error — fill the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:16px;line-height:1.5;">The code below has a mistake in the syntax. Choose the correct <strong>separator</strong> that should be used between property and value.</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color</span> <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744;</span> <span style="color:#f38ba8;">blue;"</span><span style="color:#89b4fa;">&gt;</span>Text<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:10px;">What should go between <code style="font-family:'Courier New',monospace;">color</code> and <code style="font-family:'Courier New',monospace;">blue</code>?</div>
+    <input type="radio" id="q6_a" name="q6"><input type="radio" id="q6_b" name="q6"><input type="radio" id="q6_c" name="q6"><input type="radio" id="q6_d" name="q6">
+    <div class="qbox6">
+      <label for="q6_a" class="word-chip">=</label>
+      <label for="q6_b" class="word-chip">;</label>
+      <label for="q6_c" class="word-chip">,</label>
+      <label for="q6_d" class="word-chip">:</label>
+      <div class="fb fb-ok fb6-ok">&#10003; Correct! In CSS, a <strong>colon</strong> <code style="font-family:'Courier New',monospace;">:</code> separates the property from its value. So: <code style="font-family:'Courier New',monospace;">color: blue;</code> &mdash; colon after the property name, semicolon after the value.</div>
+      <div class="fb fb-bad fb6-bad">&#10007; The equals sign <code style="font-family:'Courier New',monospace;">=</code> is used in HTML attributes (like <code style="font-family:'Courier New',monospace;">style="..."</code>), not inside CSS rules. Inside CSS, use a colon: <code style="font-family:'Courier New',monospace;">color: blue;</code></div>
+      <div class="fb fb-bad fb6-bad2">&#10007; A semicolon <code style="font-family:'Courier New',monospace;">;</code> goes at the <em>end</em> of a CSS rule to separate rules from each other. The separator between property and value is a colon: <code style="font-family:'Courier New',monospace;">color: blue;</code></div>
+      <div class="fb fb-bad fb6-bad3">&#10007; A comma <code style="font-family:'Courier New',monospace;">,</code> is used in some CSS values (like listing multiple fonts), but it is not the separator between a property and its value. Use a colon: <code style="font-family:'Courier New',monospace;">color: blue;</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div style="background:#007BA6;border-radius:8px;padding:28px 32px;margin-bottom:48px;">
+  <div style="font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;color:#ffffff;margin-bottom:16px;">&#10003; Summary — what you should now know</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;"><strong>Inline CSS</strong> is added using the <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">style=""</code> attribute inside any HTML tag</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;">The format is always <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">property: value;</code> — colon between, semicolon after</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;"><code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">color</code> = text colour &nbsp;&bull;&nbsp; <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">background-color</code> = background</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;"><code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">font-size</code>, <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">font-weight</code>, <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">text-align</code>, <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">font-family</code> style text</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;">Multiple properties go in one <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:3px;">style=""</code>, separated by semicolons</div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:6px;padding:12px 16px;font-family:'Lato',sans-serif;font-size:13pt;color:#fff;line-height:1.5;">Inline CSS styles <em>one specific element</em> — you'll learn external CSS for styling whole pages later!</div>
+  </div>
+</div>
+
+</div><!-- /padding wrapper -->
+</div><!-- /max-width -->
+
+<script>
+// ── Drag and drop infrastructure ────────────────────────────────────────────
+var dragSrc = null;
+
+function makeDraggable(chip) {
+  chip.addEventListener('dragstart', function(e) {
+    dragSrc = chip;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', chip.textContent.trim());
+  });
+}
+
+function makeDropZone(zone, bankId) {
+  zone.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    zone.classList.add('drag-over');
+    e.dataTransfer.dropEffect = 'move';
+  });
+  zone.addEventListener('dragleave', function() {
+    zone.classList.remove('drag-over');
+  });
+  zone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    if (!dragSrc) return;
+    var prev = zone.getAttribute('data-chip-id');
+    if (prev) {
+      var oldChip = document.getElementById(prev);
+      if (oldChip) document.getElementById(bankId).appendChild(oldChip);
+    }
+    var existingChip = zone.querySelector('.drag-chip');
+    if (existingChip) document.getElementById(bankId).appendChild(existingChip);
+    zone.textContent = '';
+    zone.appendChild(dragSrc);
+    zone.setAttribute('data-chip-id', dragSrc.id);
+    dragSrc = null;
+  });
+}
+
+function makeSortZone(zone, sourceBank) {
+  zone.addEventListener('dragover', function(e) { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', function() { zone.classList.remove('drag-over'); });
+  zone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    if (!dragSrc) return;
+    zone.appendChild(dragSrc);
+    dragSrc = null;
+  });
+}
+
+// ── Section 3 drag-and-drop setup ───────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  // Section 3 chips
+  ['dc-bold','dc-center','dc-red','dc-italic','dc-left','dc-blue'].forEach(function(id) {
+    var c = document.getElementById(id);
+    if (c) makeDraggable(c);
+  });
+  ['sdz1','sdz2','sdz3'].forEach(function(id) {
+    makeDropZone(document.getElementById(id), 'bank-s3');
+  });
+  document.getElementById('bank-s3').addEventListener('dragover', function(e) { e.preventDefault(); });
+  document.getElementById('bank-s3').addEventListener('drop', function(e) {
+    e.preventDefault();
+    if (!dragSrc) return;
+    document.getElementById('bank-s3').appendChild(dragSrc);
+    dragSrc = null;
+  });
+
+  // Sort zone chips
+  var sortChips = document.querySelectorAll('#sort-bank .drag-chip');
+  sortChips.forEach(function(c, i) { c.id = 'sort-chip-'+i; makeDraggable(c); });
+  ['sort-colour','sort-text','sort-bank'].forEach(function(id) {
+    makeSortZone(document.getElementById(id));
+  });
+  document.getElementById('sort-bank').addEventListener('dragover', function(e) { e.preventDefault(); });
+  document.getElementById('sort-bank').addEventListener('drop', function(e) {
+    e.preventDefault();
+    if (!dragSrc) return;
+    document.getElementById('sort-bank').appendChild(dragSrc);
+    dragSrc = null;
+  });
+});
+
+function getZoneText(id) {
+  var z = document.getElementById(id);
+  var chip = z.querySelector('.drag-chip');
+  return chip ? chip.textContent.trim() : '';
+}
+
+function checkDragS3() {
+  var v1 = getZoneText('sdz1');
+  var v2 = getZoneText('sdz2');
+  var v3 = getZoneText('sdz3');
+  var r = document.getElementById('drag-s3-res');
+  r.style.display = 'block';
+  if (v1 === 'red' && v2 === 'bold' && v3 === 'center') {
+    r.className = 'drag-result fb fb-ok';
+    r.innerHTML = '&#10003; <strong>Correct!</strong> The full style is <code style="font-family:Courier New,monospace;">color: red; font-weight: bold; text-align: center;</code> — giving you a bold, red, centred heading!';
+  } else {
+    var hints = [];
+    if (v1 !== 'red') hints.push('Gap 1 (color value): should be <code>red</code>');
+    if (v2 !== 'bold') hints.push('Gap 2 (font-weight value): should be <code>bold</code>');
+    if (v3 !== 'center') hints.push('Gap 3 (text-align value): should be <code>center</code>');
+    r.className = 'drag-result fb fb-bad';
+    r.innerHTML = '&#10007; Not quite. ' + hints.join('; ') + '.';
+  }
+}
+
+// ── Sort activity ────────────────────────────────────────────────────────────
+var COLOUR_PROPS = ['color','background-color'];
+var TEXT_PROPS   = ['font-size','font-weight','text-align','font-family'];
+
+function getSortItems(id) {
+  return Array.from(document.getElementById(id).querySelectorAll('.drag-chip')).map(function(c) { return c.textContent.trim(); });
+}
+
+function checkSort() {
+  var col = getSortItems('sort-colour');
+  var txt = getSortItems('sort-text');
+  var r = document.getElementById('sort-res');
+  r.style.display = 'block';
+  if (col.length + txt.length < 6) {
+    r.className = 'drag-result fb fb-bad';
+    r.innerHTML = '&#10007; Not all chips sorted yet — there are 6 in total. Drag them all into a column.';
+    return;
+  }
+  var colOk = COLOUR_PROPS.every(function(v) { return col.indexOf(v) !== -1; }) && col.length === 2;
+  var txtOk = TEXT_PROPS.every(function(v) { return txt.indexOf(v) !== -1; }) && txt.length === 4;
+  if (colOk && txtOk) {
+    r.className = 'drag-result fb fb-ok';
+    r.innerHTML = '&#10003; <strong>Perfect!</strong> <code>color</code> and <code>background-color</code> control colours. <code>font-size</code>, <code>font-weight</code>, <code>text-align</code>, and <code>font-family</code> control text and font appearance.';
+  } else {
+    var wrong = [];
+    col.forEach(function(v) { if (TEXT_PROPS.indexOf(v) !== -1) wrong.push('<code>' + v + '</code> belongs in Text &amp; Font'); });
+    txt.forEach(function(v) { if (COLOUR_PROPS.indexOf(v) !== -1) wrong.push('<code>' + v + '</code> belongs in Colour &amp; Background'); });
+    r.className = 'drag-result fb fb-bad';
+    r.innerHTML = '&#10007; Not quite. ' + wrong.join('; ') + '.';
+  }
+}
+
+// ── Match the definition ─────────────────────────────────────────────────────
+function checkMatch1() {
+  var rows = document.querySelectorAll('#match1 .match-row');
+  var allOk = true;
+  rows.forEach(function(row) {
+    var sel = row.querySelector('.match-sel');
+    var ans = sel.getAttribute('data-ans');
+    if (sel.value === ans) {
+      row.classList.remove('bad'); row.classList.add('ok');
+    } else {
+      row.classList.remove('ok'); row.classList.add('bad');
+      allOk = false;
+    }
+  });
+  var res = document.getElementById('match1-res');
+  res.style.display = 'block';
+  if (allOk) {
+    res.className = 'match-result fb fb-ok';
+    res.innerHTML = '&#10003; <strong>All four correct!</strong> <code>style=""</code> = the HTML attribute &bull; <code>color: red</code> = the property &bull; <code>red / 20px</code> = the value &bull; <code>;</code> = the separator between rules.';
+  } else {
+    res.className = 'match-result fb fb-bad';
+    res.innerHTML = '&#10007; One or more are wrong — check the ones highlighted in red. Hint: the colon goes between property and value, and the semicolon separates multiple rules.';
+  }
+}
+
+// ── Interactive colour explorer ──────────────────────────────────────────────
+var currentTxt = '#333';
+var currentBg = '#fff';
+
+function setTxtColor(el, val) {
+  document.querySelectorAll('#txt-colours .prop-chip').forEach(function(c) { c.classList.remove('selected'); });
+  el.classList.add('selected');
+  currentTxt = val;
+  updateColourDemo();
+}
+
+function setBgColor(el, val) {
+  document.querySelectorAll('#bg-colours .prop-chip').forEach(function(c) { c.classList.remove('selected'); });
+  el.classList.add('selected');
+  currentBg = val;
+  updateColourDemo();
+}
+
+function updateColourDemo() {
+  var demo = document.getElementById('colour-demo');
+  var code = document.getElementById('colour-code');
+  demo.style.color = currentTxt;
+  demo.style.backgroundColor = currentBg;
+  code.textContent = '<p style="color: ' + currentTxt + '; background-color: ' + currentBg + ';">My styled paragraph!</p>';
+}
+
+// ── True / False ─────────────────────────────────────────────────────────────
+var TF = {
+  1: { ok: '&#10003; True! You can stack as many CSS rules as you like inside one <code>style=""</code> — just separate them with semicolons: <code>style="color: red; font-size: 20px; text-align: center;"</code>',
+       bad: '&#10007; This is actually True. Multiple CSS rules go inside one <code>style=""</code> attribute, each separated by a semicolon.' },
+  2: { ok: '&#10003; Correct — False! <code>color</code> changes the <em>text</em> colour. To change the background you need <code>background-color</code>.',
+       bad: '&#10007; This is False. <code>color</code> changes the text colour, not the background. Use <code>background-color</code> for the background.' },
+  3: { ok: '&#10003; True! <code>font-weight: bold;</code> makes text bold. You can also use <code>font-weight: normal;</code> to remove bold styling.',
+       bad: '&#10007; This is actually True. <code>font-weight: bold;</code> makes text appear in bold.' },
+  4: { ok: '&#10003; Correct — False! That describes <em>internal</em> CSS (inside a <code>&lt;style&gt;</code> tag). <em>Inline</em> CSS goes directly inside the HTML tag using the <code>style=""</code> attribute.',
+       bad: '&#10007; This is False. The <code>&lt;style&gt;</code> tag in the <code>&lt;head&gt;</code> is <em>internal</em> CSS, not inline CSS. Inline CSS goes directly inside individual tags: <code>&lt;p style="..."&gt;</code>' },
+  5: { ok: '&#10003; True! <code>text-align: center;</code> centres the content of any block element, including headings like <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code> etc.',
+       bad: '&#10007; This is actually True. <code>text-align: center;</code> centres the text inside any block element.' }
+};
+
+function checkTF(n, userAns, correctAns) {
+  var row = document.getElementById('tf' + n);
+  if (row.classList.contains('done')) return;
+  row.classList.add('done');
+  var btns = row.querySelectorAll('.tf-btn');
+  var isOk = (userAns === correctAns);
+  btns.forEach(function(b) {
+    var bAns = b.textContent.trim() === 'True';
+    if (bAns === userAns) b.className = isOk ? 'tf-btn ok' : 'tf-btn bad';
+    if (!isOk && bAns === correctAns) b.className = 'tf-btn show';
+  });
+  var fb = document.createElement('div');
+  fb.style.cssText = 'margin-top:8px;padding:10px 14px;border-radius:6px;font-family:Lato,sans-serif;font-size:13pt;line-height:1.6;';
+  fb.style.background = isOk ? '#e8f5e9' : '#ffebee';
+  fb.style.color = isOk ? '#1b5e20' : '#7f0000';
+  fb.style.border = isOk ? '1px solid #81c784' : '1px solid #ef9a9a';
+  fb.innerHTML = isOk ? TF[n].ok : TF[n].bad;
+  row.appendChild(fb);
+}
+</script>
+</body>
+</html>
